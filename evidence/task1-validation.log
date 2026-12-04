@@ -1,0 +1,34 @@
+========== SHELLCHECK ==========
+PASS: CLI and common library lint clean
+========== CONFIGURATION PRECEDENCE ==========
+SOURCE=file
+LOG_FILE=/home/ubuntu/aiops-lab/data/app.log
+CONTAINER=aiops-app
+JOURNAL_TAG=aiops-demo
+SINCE_MINUTES=10
+Z_THRESHOLD=3
+MIN_ERRORS=3
+LATENCY_MS=500
+OUTPUT_FORMAT=json
+DRY_RUN=0
+WEBHOOK_URL=http://127.0.0.1:8080/alert
+ALERT_RETRIES=3
+STATE_DIR=/home/ubuntu/aiops-lab/state
+AIOPS_CONFIG=/home/ubuntu/aiops-lab/etc/aiops.conf
+Z_THRESHOLD=2.5
+PASS: CLI overrides configuration
+========== INVALID ARGUMENT TESTS ==========
+PASS: bin/aiops-detect -z abc returned 64
+PASS: bin/aiops-detect -q returned 64
+PASS: bin/aiops-detect -m returned 64
+PASS: bin/aiops-detect -s invalid returned 64
+PASS: bin/aiops-detect -o invalid returned 64
+PASS: bin/aiops-detect -h returned 0
+PASS: bin/aiops-detect -p returned 0
+PASS: bin/aiops-detect returned 1
+========== VERIFY DEFAULT CONFIGURATION ==========
+Z_THRESHOLD=3
+LATENCY_MS=500
+==============================================
+ TASK 1 COMPLETED - ALL CHECKS PASSED
+==============================================

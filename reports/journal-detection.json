@@ -1,0 +1,12 @@
+[
+  {
+    "minute": "2026-12-04T18:17",
+    "errors": 5,
+    "total": 5,
+    "avg_latency_ms": 800.0,
+    "zscore": 0.00,
+    "reasons": [
+      "high_latency"
+    ]
+  }
+]

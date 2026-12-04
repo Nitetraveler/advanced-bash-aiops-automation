@@ -1,0 +1,1 @@
+*/5 * * * * flock -n /tmp/aiops-cron.lock /home/ubuntu/aiops-lab/bin/aiops-detect -s docker -c aiops-app -m 5 -o tsv >> /home/ubuntu/aiops-lab/state/cron.log 2>&1

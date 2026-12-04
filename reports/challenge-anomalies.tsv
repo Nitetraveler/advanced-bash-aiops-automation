@@ -1,0 +1,4 @@
+minute	errors	total	avg_latency_ms	zscore	reasons	top_service
+2024-05-01T10:30	10	20	973.5	4.36	error_spike,high_latency	checkout
+2024-05-01T10:31	10	20	973.5	4.36	error_spike,high_latency	checkout
+2024-05-01T10:32	10	20	973.5	4.36	error_spike,high_latency	checkout

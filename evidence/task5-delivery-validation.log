@@ -1,0 +1,29 @@
+========== FIRST ALERT DELIVERY ==========
+2026-12-04T18:20:35Z [INFO] aiops-detect: source=file events=1200
+2026-12-04T18:20:35Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-04T18:20:35Z [INFO] aiops-detect: alert sent: 2024-05-01T10:30 (error_spike,high_latency)
+2026-12-04T18:20:35Z [INFO] aiops-detect: alert sent: 2024-05-01T10:31 (error_spike,high_latency)
+2026-12-04T18:20:35Z [INFO] aiops-detect: alert sent: 2024-05-01T10:32 (error_spike,high_latency)
+2026-12-04T18:20:35Z [INFO] aiops-detect: alerts sent=3 spooled=0
+true
+{"minute":"2024-05-01T10:30","severity":"critical","reasons":["error_spike","high_latency"]}
+{"minute":"2024-05-01T10:31","severity":"critical","reasons":["error_spike","high_latency"]}
+{"minute":"2024-05-01T10:32","severity":"critical","reasons":["error_spike","high_latency"]}
+PASS: Three critical alerts delivered
+========== VERIFY JOURNAL AUDIT ==========
+anomaly source=file minute=2024-05-01T10:30 errors=10/20 avg_latency_ms=973.5 z=4.36 reasons=error_spike,high_latency
+anomaly source=file minute=2024-05-01T10:31 errors=10/20 avg_latency_ms=973.5 z=4.36 reasons=error_spike,high_latency
+anomaly source=file minute=2024-05-01T10:32 errors=10/20 avg_latency_ms=973.5 z=4.36 reasons=error_spike,high_latency
+========== REPEAT IDENTICAL DETECTION ==========
+2026-12-04T18:20:35Z [INFO] aiops-detect: source=file events=1200
+2026-12-04T18:20:35Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-04T18:20:35Z [INFO] aiops-detect: duplicate suppressed: 2024-05-01T10:30 (error_spike,high_latency)
+2026-12-04T18:20:35Z [INFO] aiops-detect: duplicate suppressed: 2024-05-01T10:31 (error_spike,high_latency)
+2026-12-04T18:20:35Z [INFO] aiops-detect: duplicate suppressed: 2024-05-01T10:32 (error_spike,high_latency)
+2026-12-04T18:20:35Z [INFO] aiops-detect: alerts sent=0 spooled=0
+PASS: All three duplicate alerts suppressed
+========== VERIFY DRY RUN ==========
+2026-12-04T18:20:35Z [INFO] aiops-detect: source=file events=1200
+2026-12-04T18:20:35Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-04T18:20:35Z [INFO] aiops-detect: dry run: alerting skipped
+PASS: Dry run produced no webhook deliveries

@@ -1,0 +1,17 @@
+1..16
+ok 1 challenge attributes all three incidents to checkout
+ok 2 challenge retains only the newest 1000 keys
+ok 3 challenge spools during outage and replays after recovery
+ok 4 challenge empty spool replay succeeds
+ok 5 challenge busy replay lock returns failure
+ok 6 normalize_logs keeps 1200 valid events and drops malformed lines
+ok 7 aggregate_minutes produces 60 rows with correct incident values
+ok 8 detect_anomalies flags exactly the three incident minutes
+ok 9 detect_anomalies tolerates a flat baseline (sd = 0)
+ok 10 a higher z threshold leaves only the latency rule
+ok 11 alert_key is deterministic and distinguishes minutes
+ok 12 post_with_retry gives up after ALERT_RETRIES attempts
+ok 13 CLI rejects unknown options with exit 64
+ok 14 CLI dry run exits 2 and prints a JSON array of 3 anomalies
+ok 15 CLI fails with exit 1 for an unreadable file
+ok 16 CLI tsv output has a header and three data rows

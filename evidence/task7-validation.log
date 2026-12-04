@@ -1,0 +1,45 @@
+========== VERIFY TIMER ==========
+enabled
+active
+NEXT                            LEFT LAST                         PASSED UNIT               ACTIVATES
+Fri 2026-12-04 18:28:00 UTC 1min 23s Fri 2026-12-04 18:26:00 UTC 36s ago aiops-detect.timer aiops-detect.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+========== VERIFY SERVICE RESULT ==========
+PASS: Systemd service successful
+========== VERIFY JOURNAL AUDIT ==========
+2026-12-04T18:24:00Z [INFO] aiops-detect: source=docker events=299
+anomaly source=docker minute=2026-12-04T18:19 errors=35/59 avg_latency_ms=908.1 z=1.44 reasons=high_latency
+anomaly source=docker minute=2026-12-04T18:23 errors=28/60 avg_latency_ms=724.0 z=0.99 reasons=high_latency
+2026-12-04T18:24:42Z [INFO] aiops-detect: source=docker events=301
+anomaly source=docker minute=2026-12-04T18:24 errors=42/43 avg_latency_ms=1466.2 z=1.79 reasons=high_latency
+2026-12-04T18:24:43Z [INFO] aiops-detect: source=docker events=300
+2026-12-04T18:26:00Z [INFO] aiops-detect: source=docker events=300
+anomaly source=docker minute=2026-12-04T18:25 errors=44/60 avg_latency_ms=1112.0 z=1.09 reasons=high_latency
+2026-12-04T18:26:26Z [INFO] aiops-detect: source=docker events=300
+anomaly source=docker minute=2026-12-04T18:26 errors=26/26 avg_latency_ms=1500.0 z=0.15 reasons=high_latency
+2026-12-04T18:26:27Z [INFO] aiops-detect: source=docker events=300
+PASS: Docker alerts recorded in journal
+========== VERIFY CHALLENGE SPOOL ==========
+PASS: Three original queued alerts preserved
+========== VERIFY DATASET AND DETECTOR ==========
+data/app.log: OK
+lib/detect.sh: OK
+========== VERIFY ALL AUTOMATED TESTS ==========
+1..11
+ok 1 normalize_logs keeps 1200 valid events and drops malformed lines
+ok 2 aggregate_minutes produces 60 rows with correct incident values
+ok 3 detect_anomalies flags exactly the three incident minutes
+ok 4 detect_anomalies tolerates a flat baseline (sd = 0)
+ok 5 a higher z threshold leaves only the latency rule
+ok 6 alert_key is deterministic and distinguishes minutes
+ok 7 post_with_retry gives up after ALERT_RETRIES attempts
+ok 8 CLI rejects unknown options with exit 64
+ok 9 CLI dry run exits 2 and prints a JSON array of 3 anomalies
+ok 10 CLI fails with exit 1 for an unreadable file
+ok 11 CLI tsv output has a header and three data rows
+========== VERIFY SHELLCHECK ==========
+==============================================
+ TASK 7 COMPLETED - ALL CHECKS PASSED
+==============================================

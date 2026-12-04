@@ -1,0 +1,36 @@
+========== TEST FILE COLLECTOR ==========
+2026-12-04T18:17:51Z [INFO] aiops-detect: source=file events=1200
+2026-12-04T18:17:51Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-04T18:17:51Z [INFO] aiops-detect: dry run: alerting skipped
+true
+PASS: File collector returned three anomalies
+========== GENERATE JOURNAL EVENTS ==========
+level=ERROR service=auth status=500 latency_ms=800 msg="db timeout"
+level=ERROR service=auth status=500 latency_ms=800 msg="db timeout"
+level=ERROR service=auth status=500 latency_ms=800 msg="db timeout"
+level=ERROR service=auth status=500 latency_ms=800 msg="db timeout"
+level=ERROR service=auth status=500 latency_ms=800 msg="db timeout"
+========== TEST JOURNAL COLLECTOR ==========
+2026-12-04T18:17:54Z [INFO] aiops-detect: source=journal events=5
+2026-12-04T18:17:54Z [WARN] aiops-detect: 1 anomalous minute(s) detected
+2026-12-04T18:17:54Z [INFO] aiops-detect: dry run: alerting skipped
+true
+[
+  {
+    "minute": "2026-12-04T18:17",
+    "errors": 5,
+    "total": 5,
+    "avg_latency_ms": 800.0,
+    "zscore": 0.00,
+    "reasons": [
+      "high_latency"
+    ]
+  }
+]
+PASS: Journal anomaly detected
+========== VERIFY MISSING FILE HANDLING ==========
+2026-12-04T18:17:54Z [ERROR] aiops-detect: cannot read log file: /nope
+PASS: Missing file returned exit code 1
+========== VERIFY MISSING CONTAINER HANDLING ==========
+2026-12-04T18:17:57Z [ERROR] aiops-detect: container not running: does-not-exist
+PASS: Missing container returned exit code 1

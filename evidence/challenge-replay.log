@@ -1,0 +1,37 @@
+========== VERIFY INITIAL QUEUE ==========
+Delivered alerts before replay: 8
+========== REPLAY DURING OUTAGE ==========
+2026-12-04T18:29:33Z [WARN] aiops-detect: webhook attempt 1/3 failed (HTTP 503); retrying in 1s
+2026-12-04T18:29:35Z [WARN] aiops-detect: webhook attempt 2/3 failed (HTTP 503); retrying in 2s
+2026-12-04T18:29:37Z [ERROR] aiops-detect: webhook delivery failed after 3 attempt(s) (last HTTP 503)
+2026-12-04T18:29:37Z [WARN] aiops-detect: webhook attempt 1/3 failed (HTTP 503); retrying in 1s
+2026-12-04T18:29:38Z [WARN] aiops-detect: webhook attempt 2/3 failed (HTTP 503); retrying in 2s
+2026-12-04T18:29:40Z [ERROR] aiops-detect: webhook delivery failed after 3 attempt(s) (last HTTP 503)
+2026-12-04T18:29:40Z [WARN] aiops-detect: webhook attempt 1/3 failed (HTTP 503); retrying in 1s
+2026-12-04T18:29:41Z [WARN] aiops-detect: webhook attempt 2/3 failed (HTTP 503); retrying in 2s
+2026-12-04T18:29:43Z [ERROR] aiops-detect: webhook delivery failed after 3 attempt(s) (last HTTP 503)
+2026-12-04T18:29:43Z [INFO] aiops-detect: replay delivered=0 skipped=0 remaining=3
+PASS: Failed replay returned exit code 1
+PASS: All queued payloads preserved
+========== RESTORE WEBHOOK ==========
+true
+========== REPLAY ORIGINAL QUEUED ALERTS ==========
+2026-12-04T18:29:43Z [INFO] aiops-detect: replayed alert: 2024-05-01T11:30
+2026-12-04T18:29:43Z [INFO] aiops-detect: replayed alert: 2024-05-01T11:31
+2026-12-04T18:29:43Z [INFO] aiops-detect: replayed alert: 2024-05-01T11:32
+2026-12-04T18:29:43Z [INFO] aiops-detect: replay delivered=3 skipped=0 remaining=0
+PASS: Replay returned exit code 0
+PASS: Offline spool completely drained
+========== VERIFY RECOVERED ALERTS ==========
+Delivered before replay: 8
+Delivered after replay: 11
+Recovered alerts: 3
+========== VERIFY EMPTY REPLAY ==========
+2026-12-04T18:29:43Z [INFO] aiops-detect: spool empty
+PASS: Empty replay produces no duplicates
+========== VERIFY REPLAY LOCKING ==========
+2026-12-04T18:29:43Z [WARN] aiops-detect: alert lock busy; replay deferred
+PASS: Concurrent replay prevented
+==============================================
+ CHALLENGE REPLAY VALIDATION PASSED
+==============================================

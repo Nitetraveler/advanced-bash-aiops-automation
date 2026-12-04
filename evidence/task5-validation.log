@@ -1,0 +1,14 @@
+========== VERIFY RETRY LOGS ==========
+PASS: Exactly three attempts per failed alert
+PASS: Exponential backoff 1s, 2s
+========== TEST CONCURRENT ALERT LOCK ==========
+2026-12-04T18:20:56Z [INFO] aiops-detect: source=file events=1200
+2026-12-04T18:20:56Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-04T18:20:56Z [WARN] aiops-detect: another instance is sending alerts; skipping this run
+PASS: Concurrent delivery prevented
+========== VERIFY ORIGINAL DATASET ==========
+data/app.log: OK
+========== FINAL SHELLCHECK ==========
+==============================================
+ TASK 5 COMPLETED - ALL CHECKS PASSED
+==============================================

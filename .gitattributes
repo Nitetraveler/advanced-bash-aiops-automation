@@ -1,0 +1,12 @@
+# Preserve intentional Markdown line breaks
+README.md whitespace=-blank-at-eol
+
+# Preserve validated implementation formatting
+bin/aiops-detect whitespace=-blank-at-eol
+
+# Preserve original synthetic log fixtures
+data/app.log -text whitespace=cr-at-eol,-blank-at-eol
+data/app-hour11.log -text whitespace=cr-at-eol,-blank-at-eol
+
+# Preserve original captured terminal evidence
+evidence/environment.txt whitespace=-blank-at-eol

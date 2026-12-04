@@ -1,0 +1,22 @@
+[
+  {
+    "minute": "2026-12-04T18:18",
+    "errors": 40,
+    "total": 51,
+    "avg_latency_ms": 1186.2,
+    "zscore": 1.00,
+    "reasons": [
+      "high_latency"
+    ]
+  },
+  {
+    "minute": "2026-12-04T18:19",
+    "errors": 35,
+    "total": 35,
+    "avg_latency_ms": 1500.0,
+    "zscore": -1.00,
+    "reasons": [
+      "high_latency"
+    ]
+  }
+]

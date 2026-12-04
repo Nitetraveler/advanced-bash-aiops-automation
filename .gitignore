@@ -1,0 +1,24 @@
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+*.token
+credentials.json
+
+# Live runtime state
+/state/
+/webhook/data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+.DS_Store

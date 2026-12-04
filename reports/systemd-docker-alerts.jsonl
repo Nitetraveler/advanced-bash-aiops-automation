@@ -1,0 +1,5 @@
+{"host":"lab-host-redacted","source":"docker","minute":"2026-12-04T18:19","errors":35,"total":59,"avg_latency_ms":908.1,"zscore":1.44,"reasons":["high_latency"],"severity":"warning","detected_at":"2026-12-04T18:24:00Z"}
+{"host":"lab-host-redacted","source":"docker","minute":"2026-12-04T18:23","errors":28,"total":60,"avg_latency_ms":724.0,"zscore":0.99,"reasons":["high_latency"],"severity":"warning","detected_at":"2026-12-04T18:24:00Z"}
+{"host":"lab-host-redacted","source":"docker","minute":"2026-12-04T18:24","errors":42,"total":43,"avg_latency_ms":1466.2,"zscore":1.79,"reasons":["high_latency"],"severity":"warning","detected_at":"2026-12-04T18:24:42Z"}
+{"host":"lab-host-redacted","source":"docker","minute":"2026-12-04T18:25","errors":44,"total":60,"avg_latency_ms":1112.0,"zscore":1.09,"reasons":["high_latency"],"severity":"warning","detected_at":"2026-12-04T18:26:00Z"}
+{"host":"lab-host-redacted","source":"docker","minute":"2026-12-04T18:26","errors":26,"total":26,"avg_latency_ms":1500.0,"zscore":0.15,"reasons":["high_latency"],"severity":"warning","detected_at":"2026-12-04T18:26:26Z"}

@@ -1,0 +1,4 @@
+  Original form: *:0/2
+Normalized form: *-*-* *:00/2:00
+    Next elapse: Fri 2026-12-04 18:24:00 UTC
+       From now: 42s left

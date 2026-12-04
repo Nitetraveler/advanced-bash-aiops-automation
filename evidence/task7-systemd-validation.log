@@ -1,0 +1,63 @@
+========== VERIFY APPLICATION SERVICES ==========
+CONTAINER ID   IMAGE              COMMAND                   CREATED         STATUS         PORTS                      NAMES
+1c5df186ee92   python:3.12-slim   "python -u /app/rece…"    4 minutes ago   Up 4 minutes   127.0.0.1:8080->8080/tcp   aiops-webhook
+f479419b55cd   alpine:3.19        "sh -c '\nwhile true;…"   7 minutes ago   Up 7 minutes                              aiops-app
+true
+========== INJECT 70-SECOND FAULT ==========
+========== EXECUTE SYSTEMD DETECTOR ==========
+Result=success
+ExecMainStatus=2
+PASS: Anomaly exit code 2 accepted by systemd
+========== CAPTURE SERVICE JOURNAL ==========
+Starting aiops-detect.service - AIOps log anomaly detector (one-shot run)...
+2026-12-04T18:26:00Z [INFO] aiops-detect: source=docker events=300
+minute	errors	total	avg_latency_ms	zscore	reasons
+2026-12-04T18:23	28	60	724.0	0.27	high_latency
+2026-12-04T18:24	42	60	1063.5	0.99	high_latency
+2026-12-04T18:25	44	60	1112.0	1.09	high_latency
+2026-12-04T18:26:00Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-04T18:26:00Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:23 (high_latency)
+2026-12-04T18:26:00Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:24 (high_latency)
+anomaly source=docker minute=2026-12-04T18:25 errors=44/60 avg_latency_ms=1112.0 z=1.09 reasons=high_latency
+2026-12-04T18:26:00Z [INFO] aiops-detect: alert sent: 2026-12-04T18:25 (high_latency)
+2026-12-04T18:26:00Z [INFO] aiops-detect: alerts sent=1 spooled=0
+aiops-detect.service: Deactivated successfully.
+Finished aiops-detect.service - AIOps log anomaly detector (one-shot run).
+Starting aiops-detect.service - AIOps log anomaly detector (one-shot run)...
+2026-12-04T18:26:26Z [INFO] aiops-detect: source=docker events=300
+minute	errors	total	avg_latency_ms	zscore	reasons
+2026-12-04T18:23	28	60	724.0	0.26	high_latency
+2026-12-04T18:24	42	60	1063.5	1.05	high_latency
+2026-12-04T18:25	44	60	1112.0	1.16	high_latency
+2026-12-04T18:26	26	26	1500.0	0.15	high_latency
+2026-12-04T18:26:26Z [WARN] aiops-detect: 4 anomalous minute(s) detected
+2026-12-04T18:26:26Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:23 (high_latency)
+2026-12-04T18:26:26Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:24 (high_latency)
+2026-12-04T18:26:26Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:25 (high_latency)
+anomaly source=docker minute=2026-12-04T18:26 errors=26/26 avg_latency_ms=1500.0 z=0.15 reasons=high_latency
+2026-12-04T18:26:26Z [INFO] aiops-detect: alert sent: 2026-12-04T18:26 (high_latency)
+2026-12-04T18:26:26Z [INFO] aiops-detect: alerts sent=1 spooled=0
+aiops-detect.service: Deactivated successfully.
+Finished aiops-detect.service - AIOps log anomaly detector (one-shot run).
+========== VERIFY DOCKER ALERT DELIVERY ==========
+{"minute":"2026-12-04T18:19","severity":"warning","avg_latency_ms":908.1,"reasons":["high_latency"]}
+{"minute":"2026-12-04T18:23","severity":"warning","avg_latency_ms":724.0,"reasons":["high_latency"]}
+{"minute":"2026-12-04T18:24","severity":"warning","avg_latency_ms":1466.2,"reasons":["high_latency"]}
+{"minute":"2026-12-04T18:25","severity":"warning","avg_latency_ms":1112.0,"reasons":["high_latency"]}
+{"minute":"2026-12-04T18:26","severity":"warning","avg_latency_ms":1500.0,"reasons":["high_latency"]}
+PASS: Systemd detector delivered Docker alerts
+========== VERIFY REPEATED SERVICE RUN ==========
+2026-12-04T18:26:00Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:23 (high_latency)
+2026-12-04T18:26:00Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:24 (high_latency)
+2026-12-04T18:26:00Z [INFO] aiops-detect: alerts sent=1 spooled=0
+2026-12-04T18:26:26Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:23 (high_latency)
+2026-12-04T18:26:26Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:24 (high_latency)
+2026-12-04T18:26:26Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:25 (high_latency)
+2026-12-04T18:26:26Z [INFO] aiops-detect: alerts sent=1 spooled=0
+2026-12-04T18:26:27Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:23 (high_latency)
+2026-12-04T18:26:27Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:24 (high_latency)
+2026-12-04T18:26:27Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:25 (high_latency)
+2026-12-04T18:26:27Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:26 (high_latency)
+2026-12-04T18:26:27Z [INFO] aiops-detect: alerts sent=0 spooled=0
+========== VERIFY FAULT CLEANUP ==========
+PASS: Application fault removed

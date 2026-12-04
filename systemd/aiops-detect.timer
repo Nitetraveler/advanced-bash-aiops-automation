@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the AIOps anomaly detector every 2 minutes
+
+[Timer]
+OnCalendar=*:0/2
+AccuracySec=10s
+Persistent=true
+Unit=aiops-detect.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,4 @@
+without pipefail: 0
+with pipefail: 1
+bash: line 1: UNDEFINED_VAR: unbound variable
+undefined variable rc=127

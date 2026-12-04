@@ -1,0 +1,9 @@
+========== PRESERVE EXISTING CRONTAB ==========
+========== INSTALL FIVE-MINUTE CRON ENTRY ==========
+*/5 * * * * flock -n /tmp/aiops-cron.lock /home/ubuntu/aiops-lab/bin/aiops-detect -s docker -c aiops-app -m 5 -o tsv >> /home/ubuntu/aiops-lab/state/cron.log 2>&1
+PASS: Cron schedule installed
+========== RESTORE ORIGINAL CRONTAB ==========
+PASS: Original crontab preserved
+PASS: Temporary cron schedule removed
+========== VERIFY CRON SERVICE ==========
+active

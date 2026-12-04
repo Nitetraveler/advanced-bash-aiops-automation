@@ -1,0 +1,35 @@
+[
+  {
+    "minute": "2024-05-01T10:30",
+    "errors": 10,
+    "total": 20,
+    "avg_latency_ms": 973.5,
+    "zscore": 4.36,
+    "reasons": [
+      "error_spike",
+      "high_latency"
+    ]
+  },
+  {
+    "minute": "2024-05-01T10:31",
+    "errors": 10,
+    "total": 20,
+    "avg_latency_ms": 973.5,
+    "zscore": 4.36,
+    "reasons": [
+      "error_spike",
+      "high_latency"
+    ]
+  },
+  {
+    "minute": "2024-05-01T10:32",
+    "errors": 10,
+    "total": 20,
+    "avg_latency_ms": 973.5,
+    "zscore": 4.36,
+    "reasons": [
+      "error_spike",
+      "high_latency"
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+Starting aiops-detect.service - AIOps log anomaly detector (one-shot run)...
+2026-12-04T18:26:00Z [INFO] aiops-detect: source=docker events=300
+minute	errors	total	avg_latency_ms	zscore	reasons
+2026-12-04T18:23	28	60	724.0	0.27	high_latency
+2026-12-04T18:24	42	60	1063.5	0.99	high_latency
+2026-12-04T18:25	44	60	1112.0	1.09	high_latency
+2026-12-04T18:26:00Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-04T18:26:00Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:23 (high_latency)
+2026-12-04T18:26:00Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:24 (high_latency)
+anomaly source=docker minute=2026-12-04T18:25 errors=44/60 avg_latency_ms=1112.0 z=1.09 reasons=high_latency
+2026-12-04T18:26:00Z [INFO] aiops-detect: alert sent: 2026-12-04T18:25 (high_latency)
+2026-12-04T18:26:00Z [INFO] aiops-detect: alerts sent=1 spooled=0
+aiops-detect.service: Deactivated successfully.
+Finished aiops-detect.service - AIOps log anomaly detector (one-shot run).
+Starting aiops-detect.service - AIOps log anomaly detector (one-shot run)...
+2026-12-04T18:26:26Z [INFO] aiops-detect: source=docker events=300
+minute	errors	total	avg_latency_ms	zscore	reasons
+2026-12-04T18:23	28	60	724.0	0.26	high_latency
+2026-12-04T18:24	42	60	1063.5	1.05	high_latency
+2026-12-04T18:25	44	60	1112.0	1.16	high_latency
+2026-12-04T18:26	26	26	1500.0	0.15	high_latency
+2026-12-04T18:26:26Z [WARN] aiops-detect: 4 anomalous minute(s) detected
+2026-12-04T18:26:26Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:23 (high_latency)
+2026-12-04T18:26:26Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:24 (high_latency)
+2026-12-04T18:26:26Z [INFO] aiops-detect: duplicate suppressed: 2026-12-04T18:25 (high_latency)
+anomaly source=docker minute=2026-12-04T18:26 errors=26/26 avg_latency_ms=1500.0 z=0.15 reasons=high_latency
+2026-12-04T18:26:26Z [INFO] aiops-detect: alert sent: 2026-12-04T18:26 (high_latency)
+2026-12-04T18:26:26Z [INFO] aiops-detect: alerts sent=1 spooled=0
+aiops-detect.service: Deactivated successfully.
+Finished aiops-detect.service - AIOps log anomaly detector (one-shot run).

@@ -1,0 +1,6 @@
+Minutes: 60
+Total errors: 87
+Mean: 1.4500
+Population variance: 3.8475
+Population SD: 1.9615
+Incident z-score: 4.3589

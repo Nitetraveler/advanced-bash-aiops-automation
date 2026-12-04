@@ -1,0 +1,16 @@
+[Unit]
+Description=AIOps log anomaly detector (one-shot run)
+Wants=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+SupplementaryGroups=docker systemd-journal
+Environment=AIOPS_CONFIG=/home/ubuntu/aiops-lab/etc/aiops.conf
+Environment=NO_PROXY=localhost,127.0.0.1
+ExecStart=/home/ubuntu/aiops-lab/bin/aiops-detect -s docker -c aiops-app -m 5 -o tsv
+SuccessExitStatus=2
+Nice=10
+TimeoutStartSec=120

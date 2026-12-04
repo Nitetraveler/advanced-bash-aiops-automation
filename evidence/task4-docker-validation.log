@@ -1,0 +1,55 @@
+========== INJECT 75-SECOND APPLICATION FAULT ==========
+Fri Dec  4 18:18:20 UTC 2026
+Fri Dec  4 18:19:35 UTC 2026
+========== DETECT DOCKER ANOMALY ==========
+2026-12-04T18:19:36Z [INFO] aiops-detect: source=docker events=86
+2026-12-04T18:19:36Z [WARN] aiops-detect: 2 anomalous minute(s) detected
+2026-12-04T18:19:36Z [INFO] aiops-detect: dry run: alerting skipped
+true
+[
+  {
+    "minute": "2026-12-04T18:18",
+    "errors": 40,
+    "total": 51,
+    "avg_latency_ms": 1186.2,
+    "zscore": 1.00,
+    "reasons": [
+      "high_latency"
+    ]
+  },
+  {
+    "minute": "2026-12-04T18:19",
+    "errors": 35,
+    "total": 35,
+    "avg_latency_ms": 1500.0,
+    "zscore": -1.00,
+    "reasons": [
+      "high_latency"
+    ]
+  }
+]
+PASS: Docker fault detected
+========== VERIFY FAULT FLAG REMOVED ==========
+PASS: Fault injection cleanup successful
+========== VERIFY APPLICATION RECOVERY ==========
+2026-12-04T18:19:37Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-04T18:19:38Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-04T18:19:39Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-04T18:19:40Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-04T18:19:41Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-04T18:19:37Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-04T18:19:38Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-04T18:19:39Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-04T18:19:40Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-04T18:19:41Z level=INFO service=web status=200 latency_ms=45 msg=ok
+PASS: Healthy application events restored
+========== VERIFY ALL SOURCE COLLECTORS ==========
+PASS: reports/file-detection.json
+PASS: reports/journal-detection.json
+PASS: reports/docker-fault.json
+========== FINAL SHELLCHECK ==========
+========== VERIFY DATASET INTEGRITY ==========
+data/app.log: OK
+==============================================
+ TASK 4 COMPLETED - ALL CHECKS PASSED
+==============================================

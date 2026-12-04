@@ -1,0 +1,73 @@
+========== NORMALIZE RAW LOGS ==========
+PASS: 1200 valid events
+========== AGGREGATE PER MINUTE ==========
+PASS: 60 aggregated minutes
+2024-05-01T10:28	1	20	73.5
+2024-05-01T10:29	1	20	73.5
+2024-05-01T10:30	10	20	973.5
+2024-05-01T10:31	10	20	973.5
+2024-05-01T10:32	10	20	973.5
+2024-05-01T10:33	1	20	73.5
+========== DETECT ANOMALIES ==========
+2024-05-01T10:30	10	20	973.5	4.36	error_spike,high_latency
+2024-05-01T10:31	10	20	973.5	4.36	error_spike,high_latency
+2024-05-01T10:32	10	20	973.5	4.36	error_spike,high_latency
+PASS: Exactly three anomalous minutes
+========== RENDER JSON ==========
+[
+  {
+    "minute": "2024-05-01T10:30",
+    "errors": 10,
+    "total": 20,
+    "avg_latency_ms": 973.5,
+    "zscore": 4.36,
+    "reasons": [
+      "error_spike",
+      "high_latency"
+    ]
+  },
+  {
+    "minute": "2024-05-01T10:31",
+    "errors": 10,
+    "total": 20,
+    "avg_latency_ms": 973.5,
+    "zscore": 4.36,
+    "reasons": [
+      "error_spike",
+      "high_latency"
+    ]
+  },
+  {
+    "minute": "2024-05-01T10:32",
+    "errors": 10,
+    "total": 20,
+    "avg_latency_ms": 973.5,
+    "zscore": 4.36,
+    "reasons": [
+      "error_spike",
+      "high_latency"
+    ]
+  }
+]
+true
+PASS: All anomaly values match specification
+========== COMPUTE POPULATION STATISTICS ==========
+Minutes: 60
+Total errors: 87
+Mean: 1.4500
+Population variance: 3.8475
+Population SD: 1.9615
+Incident z-score: 4.3589
+========== VERIFY ZERO VARIANCE ==========
+PASS: Flat baseline produces no anomalies
+========== VERIFY INDEPENDENT LATENCY RULE ==========
+true
+PASS: Latency rule independent of z-score
+========== VERIFY EMPTY INPUT ==========
+PASS: Empty input handled correctly
+========== VERIFY ORIGINAL DATASET ==========
+data/app.log: OK
+========== FINAL LINT ==========
+==============================================
+ TASK 3 COMPLETED - ALL CHECKS PASSED
+==============================================

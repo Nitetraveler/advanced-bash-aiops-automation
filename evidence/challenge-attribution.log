@@ -1,0 +1,58 @@
+========== VERIFY EXTENDED JSON OUTPUT ==========
+2026-12-04T18:29:26Z [INFO] aiops-detect: source=file events=1200
+2026-12-04T18:29:27Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-04T18:29:27Z [INFO] aiops-detect: dry run: alerting skipped
+true
+[
+  {
+    "minute": "2024-05-01T10:30",
+    "errors": 10,
+    "total": 20,
+    "avg_latency_ms": 973.5,
+    "zscore": 4.36,
+    "reasons": [
+      "error_spike",
+      "high_latency"
+    ],
+    "top_service": "checkout"
+  },
+  {
+    "minute": "2024-05-01T10:31",
+    "errors": 10,
+    "total": 20,
+    "avg_latency_ms": 973.5,
+    "zscore": 4.36,
+    "reasons": [
+      "error_spike",
+      "high_latency"
+    ],
+    "top_service": "checkout"
+  },
+  {
+    "minute": "2024-05-01T10:32",
+    "errors": 10,
+    "total": 20,
+    "avg_latency_ms": 973.5,
+    "zscore": 4.36,
+    "reasons": [
+      "error_spike",
+      "high_latency"
+    ],
+    "top_service": "checkout"
+  }
+]
+PASS: All three incidents attributed to checkout
+========== VERIFY SEVEN-COLUMN TSV ==========
+2026-12-04T18:29:27Z [INFO] aiops-detect: source=file events=1200
+2026-12-04T18:29:27Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-04T18:29:27Z [INFO] aiops-detect: dry run: alerting skipped
+minute	errors	total	avg_latency_ms	zscore	reasons	top_service
+2024-05-01T10:30	10	20	973.5	4.36	error_spike,high_latency	checkout
+2024-05-01T10:31	10	20	973.5	4.36	error_spike,high_latency	checkout
+2024-05-01T10:32	10	20	973.5	4.36	error_spike,high_latency	checkout
+PASS: Seven TSV columns verified
+========== VERIFY EXTENDED WEBHOOK PAYLOAD ==========
+true
+PASS: Webhook service attribution verified
+========== VERIFY ORIGINAL STATISTICS ==========
+PASS: Original statistical results unchanged

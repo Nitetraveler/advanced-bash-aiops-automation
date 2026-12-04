@@ -1,0 +1,34 @@
+========== DATASET INVENTORY ==========
+1202 data/app.log
+2024-05-01T10:00:00Z level=INFO service=checkout status=200 latency_ms=50 msg="request ok"
+2024-05-01T10:00:03Z level=INFO service=payment status=200 latency_ms=63 msg="request ok"
+2024-05-01T10:00:21Z level=ERROR service=payment status=500 latency_ms=91 msg="upstream timeout"
+### logrotate: file reopened ###$
+Traceback (most recent call last):^M$
+========== ERROR AND MALFORMED COUNTS ==========
+Errors: 87
+Malformed lines: 2
+========== ERRORS BY SERVICE ==========
+     66 payment
+     12 checkout
+      9 inventory
+========== NOISIEST MINUTES ==========
+     10 2024-05-01T10:32
+     10 2024-05-01T10:31
+     10 2024-05-01T10:30
+      1 2024-05-01T10:59
+      1 2024-05-01T10:58
+========== JSON CONVERSION ==========
+{"ts":"2024-05-01T10:00:00Z","level":"INFO","service":"checkout","status":200,"latency_ms":50,"msg":"request ok"}
+{"ts":"2024-05-01T10:00:03Z","level":"INFO","service":"payment","status":200,"latency_ms":63,"msg":"request ok"}
+{"ts":"2024-05-01T10:00:06Z","level":"INFO","service":"inventory","status":200,"latency_ms":76,"msg":"request ok"}
+========== INCIDENT LATENCY ANALYSIS ==========
+incident 973.5
+normal 73.5
+incident 973.5
+normal 73.5
+========== VERIFY DATASET INTEGRITY ==========
+data/app.log: OK
+==============================================
+ TASK 2 COMPLETED - ALL CHECKS PASSED
+==============================================

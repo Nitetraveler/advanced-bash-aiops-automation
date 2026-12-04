@@ -1,0 +1,31 @@
+Fri Dec  4 18:15:28 UTC 2026
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+ShellCheck - shell script analysis tool
+version: 0.9.0
+license: GNU General Public License, version 3
+website: https://www.shellcheck.net
+jq-1.7
+Bats 1.11.0
+Docker server 29.9.0
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:3.19          6baf43584bcb       11.6MB         3.51MB        
+hello-world:latest   1e4c05b897a7       25.9kB         9.49kB        
+python:3.12-slim     5b5fe805d367        179MB         45.4MB        
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.4Gi       936Mi        13Mi       1.7Gi       2.4Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  8.1G   20G  29% /
